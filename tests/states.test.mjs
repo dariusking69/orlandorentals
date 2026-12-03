@@ -71,3 +71,19 @@ test('Florida and Virginia are typed only where the fact sheet types them: comme
   assert.ok(left.length >= 1);
   left.forEach(t => assert.match(t, /commercial[^.]*Florida and Virginia/i, t));
 });
+
+test('V2 (/v2/) reads the same file and types the same fallback', () => {
+  const html = readFileSync(new URL('../v2/index.html', import.meta.url), 'utf8');
+  const s = parse(LIVE);
+  const plain = [...html.matchAll(/<span data-states>([^<]*)<\/span>/g)].map(m => m[1]);
+  const notes = [...html.matchAll(/<span data-states="notes">([^<]*)<\/span>/g)].map(m => m[1]);
+  assert.ok(plain.length >= 1 && notes.length >= 2);
+  plain.forEach(t => assert.equal(t, line(s)));
+  notes.forEach(t => assert.equal(t, line(s, true)));
+  assert.match(html, /<script src="\.\.\/assets\/states\.js" defer><\/script>/);
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<span data-states[^>]*>[^<]*<\/span>/g, '')
+    .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  text.split(/[.!?](?:\s|$)/).filter(t => /Virginia/.test(t))
+    .forEach(t => assert.match(t, /commercial[^.]*Florida and Virginia/i, t));
+});
