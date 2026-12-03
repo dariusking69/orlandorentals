@@ -44,6 +44,18 @@ counter, the number the master fact sheet uses) gives the exact door count in
 the hero and the facts ledger. No count means the line is left out, never an
 old number.
 
+**Where Atrium manages is counted, not typed.** `assets/states.js` reads
+`service_area` from `https://atriummanagement.ai/meetatrium/facts.json`, which
+the Intranet counts off the Property Map: every state with at least 25 homes
+(`website_llms.service_states` in atrium-intranet). Today that is Florida,
+Virginia, Tennessee (the Nashville area) and Georgia, and a new state shows up
+on this page by itself. It fills every `data-states` span (`="notes"` adds
+"the Nashville area") and the `data-states-count` stat. The text typed in
+those spans is the fact sheet's own fallback, kept if the sheet does not load,
+and `tests/states.test.mjs` holds it equal to what the script writes.
+Commercial management is the exception: the fact sheet keeps it at Florida and
+Virginia, as people say it, so the page types that one.
+
 If the listings feed fails the page degrades cleanly: count-free copy, ticker
 hidden, grid falls back to the SEE-EVERY-HOME CTA.
 
@@ -71,8 +83,9 @@ Every fact on the page must agree with the master fact sheet (Notion
 3f89a61f32308151996ff713075afb62; Intranet PR #1415 serves it at
 `/meetatrium/facts.json`) or with meetatrium.com. The page states no Google
 rating or review count: the old "4.6 / 700+" did not match the fact sheet
-(about 4.4 across 1,200+), and `facts.json` is not on production yet. Once it
-is, the rating can come back read live from it, the way the door count does.
+(about 4.4 across 1,200+). `facts.json` is on production now (it carries the
+rating, read from the review sync), so the rating could come back read live
+from it, the way the door count and the states do.
 Inc. 5000 and "Best Place to Work nine years running" are as stated on
 meetatrium.com.
 
