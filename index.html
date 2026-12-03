@@ -21,13 +21,16 @@
 <meta name="twitter:description" content="Homes and apartments for rent across Greater Orlando, all managed by Atrium Management Company. Own a rental? Get a free rental analysis.">
 <meta name="twitter:image" content="https://orlandorentals.com/assets/og.png">
 
+<!-- where Atrium manages: counted off the Property Map by the Intranet's fact sheet -->
+<script src="assets/states.js" defer></script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Orlando Rentals",
   "url": "https://orlandorentals.com/",
-  "description": "Orlando rental homes and apartments managed by Atrium Management Company, and property management for owners and investors across Florida and Virginia.",
+  "description": "Orlando rental homes and apartments managed by Atrium Management Company, and property management for owners and investors.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Atrium Management Company",
@@ -489,7 +492,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     <p class="hero-sub">
       <span id="subCount">Homes for rent across Greater Orlando</span>, all managed by
       <strong>Atrium Management Company</strong><span id="subDoors" hidden>, which manages
-      <span id="subDoorsN"></span> doors in Florida and Virginia</span>.
+      <span id="subDoorsN"></span> doors in <span data-states>Florida, Virginia, Tennessee and Georgia</span></span>.
       Own a rental? Find out what it should rent for, free.
     </p>
 
@@ -532,10 +535,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       Prefer to talk? Call <a href="tel:+14075852721">(407) 585-2721</a> or
       <a href="mailto:info@atriummanagement.com?subject=Rental%20analysis%20request&amp;body=Property%20address%3A%20%0D%0AUnits%3A%20%0D%0ABest%20number%20to%20reach%20me%3A%20">email us the address</a>.
       More on
-      <a href="https://www.meetatrium.com/single-family-management?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_owners">single-family</a>,
-      <a href="https://www.meetatrium.com/multifamily-management?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_owners">multifamily</a> and
+      <a href="https://www.meetatrium.com/single-family-management?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_owners">single-family</a> and
+      <a href="https://www.meetatrium.com/multifamily-management?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_owners">multifamily</a>
+      management in <span data-states>Florida, Virginia, Tennessee and Georgia</span>, and
       <a href="https://www.meetatrium.com/commercial-property-management?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_owners">commercial</a>
-      management in Florida and Virginia.
+      in Florida and Virginia.
     </p>
   </section>
 
@@ -564,8 +568,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
         <div class="what">Single-family, multifamily and commercial</div>
       </div>
       <div class="row" data-io>
-        <div class="stat">FL + VA</div>
-        <div class="what">Where we manage property</div>
+        <div class="stat" data-states-count>4 states</div>
+        <div class="what">Where we manage homes: <span data-states>Florida, Virginia, Tennessee and Georgia</span></div>
       </div>
     </div>
   </section>
@@ -603,7 +607,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     <h2 id="managedTitle" data-io>Rent from the company that runs the <span class="nw">home<span class="dock" id="dockStandard" aria-hidden="true"></span></span></h2>
     <div class="managed-cols" data-io>
       <p><b>Our own listings.</b> Every home on this page is managed by Atrium. Nothing is pulled from other sites, and the list refreshes through the day as homes are rented.</p>
-      <p><b>Based in Orlando.</b> We&rsquo;re headquartered in Orlando and manage homes across Florida and Virginia.</p>
+      <p><b>Based in Orlando.</b> We&rsquo;re headquartered in Orlando and manage homes across <span data-states="notes">Florida, Virginia, Tennessee (the Nashville area) and Georgia</span>.</p>
       <p><b>One number to call.</b> Questions about a home? Call <a href="tel:+14075852721">(407) 585-2721</a> and you&rsquo;re talking to the company that manages it.</p>
     </div>
   </section>
@@ -611,7 +615,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
   <!-- CLOSER -->
   <section class="closer" data-io aria-labelledby="closerTitle">
     <h2 id="closerTitle">Meet <span class="nw">Atrium<span class="dock" id="dockCloser" aria-hidden="true"></span></span></h2>
-    <p>Atrium Management Company manages single-family homes, apartments and commercial property in Florida and Virginia.</p>
+    <p>Atrium Management Company manages single-family homes and apartments in <span data-states="notes">Florida, Virginia, Tennessee (the Nashville area) and Georgia</span>, and commercial property in Florida and Virginia.</p>
     <a class="btn btn--red" href="https://www.meetatrium.com/?utm_source=orlandorentals.com&amp;utm_medium=referral&amp;utm_campaign=orlando_rentals_landing">
       Visit meetatrium.com
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
